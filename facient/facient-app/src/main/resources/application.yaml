@@ -1,0 +1,79 @@
+spring:
+  application:
+    name: cx-platform
+
+  datasource:
+    mysql:
+      jdbc-url: jdbc:mysql://localhost:3306/community_exchange
+      username: root
+      password: SaiRam$2025
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+    postgres:
+      jdbc-url: jdbc:postgresql://localhost:5432/community_exchange
+      username: postgres
+      password: SaiRam$2025
+      driver-class-name: org.postgresql.Driver
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        cache:
+          use_second_level_cache: true
+          use_query_cache: true
+          region.factory_class: org.hibernate.cache.jcache.JCacheRegionFactory
+        hbm2ddl:
+          auto: update
+
+    jakarta:
+      persistence:
+        sharedCache:
+          mode: ENABLE_SELECTIVE
+    hibernate:
+      ddl-auto:
+    open-in-view: false
+
+  cache:
+    jcache:
+      config: classpath:ehcache.xml
+
+jwt:
+  secret: "FacientApplicationJwtSecretKeyHS512VerySecureKeyForProduction2026@123"
+  expiration: 3600000
+  refreshExpiration: 604800000
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org:
+      springframework:
+        web:
+          servlet:
+            mvc:
+              method:
+                annotation:
+                  ExceptionHandlerExceptionResolver: DEBUG
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: my-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      session-timeout-ms: 15000
+      heartbeat-interval-ms: 3000
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer

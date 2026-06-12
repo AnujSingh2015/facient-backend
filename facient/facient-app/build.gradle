@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
+}
+
+dependencies {
+
+    // 🔥 CORE SPRING BOOT
+    implementation 'org.springframework.boot:spring-boot-starter'
+
+    // 🔥 WEB (required for Tomcat / REST APIs)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 🔥 JPA (THIS IS MANDATORY — YOU WERE MISSING THIS)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 🔥 JDBC support (connection handling)
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+
+    // 🔥 MYSQL DRIVER
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // 🔥 POSTGRES DRIVER
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // 🔥 INTERNAL MODULES
+    implementation project(':core-common')
+    implementation project(':core-infra')
+    implementation project(':feature-auth')
+    implementation project(':feature-user')
+    implementation project(':feature-post')
+
+}

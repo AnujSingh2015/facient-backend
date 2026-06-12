@@ -5,3 +5,15 @@ pluginManagement {
 	}
 }
 rootProject.name = 'facient'
+
+include ':facient-app'
+include ':core-common'
+include ':core-infra'
+include ':feature-auth'
+include ':feature-user'
+include ':feature-post'
+include ':feature-feed'
+include ':feature-notification'
+include ':feature-engagement'
+include ':feature-media'
+include ':feature-event'

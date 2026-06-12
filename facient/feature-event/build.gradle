@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+}
+
+dependencies {
+
+    // =====================================================
+    // Internal Modules
+    // =====================================================
+    implementation project(':core-common')
+    implementation project(':core-infra')
+
+    // =====================================================
+    // Spring Boot
+    // =====================================================
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // =====================================================
+    // Messaging (Kafka)
+    // =====================================================
+    implementation 'org.springframework.kafka:spring-kafka'
+
+    // =====================================================
+    // Object Mapping
+    // =====================================================
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+
+    // =====================================================
+    // Lombok
+    // =====================================================
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // =====================================================
+    // Testing
+    // =====================================================
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.kafka:spring-kafka-test'
+}

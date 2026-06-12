@@ -1,0 +1,26 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    // --- Existing Dependencies from previous steps ---
+    api 'org.springframework.boot:spring-boot-starter-web'
+    api 'org.springframework.boot:spring-boot-starter-security'
+    api 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
+
+    // --- FIX 1: Add JPA Starter for jakarta.persistence.* annotations ---
+    // We use 'api' so other modules inheriting these entities also see the JPA annotations
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // --- FIX 2: Add Lombok Configuration for Compilation & Annotation Processing ---
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Allows test directories inside core-common to use Lombok if needed
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
