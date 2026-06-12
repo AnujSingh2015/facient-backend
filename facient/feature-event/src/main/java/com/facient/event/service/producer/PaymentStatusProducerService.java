@@ -1,6 +1,6 @@
 package com.facient.infra.kafka.producer;
 
-import com.facient.entity.dto.payment.PaymentStatus;
+import com.facient.infra.kafka.request.PaymentStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;

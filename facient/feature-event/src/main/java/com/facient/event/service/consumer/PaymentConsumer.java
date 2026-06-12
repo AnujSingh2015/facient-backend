@@ -1,5 +1,7 @@
 package com.facient.event.service.consumer;
 
+import com.facient.infra.kafka.request.PaymentRequest;
+import com.facient.infra.kafka.request.PaymentStatus;
 import com.facient.infra.kafka.producer.PaymentStatusProducerService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

@@ -1,6 +1,7 @@
 package com.facient.infra.kafka.consumer;
 
-import com.facient.entity.dto.payment.PaymentStatus;
+import com.facient.infra.kafka.request.PaymentStatus;
+
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 
